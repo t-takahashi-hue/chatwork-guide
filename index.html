@@ -1,0 +1,503 @@
+<meta charset="utf-8">
+<title>Chatwork メッセージの送り方｜株式会社協和テクニカ</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap');
+:root{
+  --ground:#eef1f5; --surface:#ffffff; --surface2:#f7f9fb;
+  --ink:#16212d; --sub:#54636f; --faint:#8695a2;
+  --line:#e2e8ee; --line2:#eef2f6;
+  --accent:#2f6fd6; --accent-ink:#1f5bbd; --accent-soft:#eaf1fc;
+  --mark:#e2892a; --mark-soft:#fbefd9; --good:#1f9d6b; --good-soft:#e7f5ee;
+  --shadow:26,44,66;
+}
+@media (prefers-color-scheme:dark){
+  :root{--ground:#0e141b;--surface:#161f29;--surface2:#121a23;--ink:#e9eff5;--sub:#a2b0bd;--faint:#7d8b98;
+    --line:#26313d;--line2:#1f2833;--accent:#5f9bea;--accent-ink:#8bb8f2;--accent-soft:#182636;
+    --mark:#f0a94b;--mark-soft:#3a2c17;--good:#3fc08a;--good-soft:#12271f;--shadow:0,0,0;}
+}
+:root[data-theme="dark"]{--ground:#0e141b;--surface:#161f29;--surface2:#121a23;--ink:#e9eff5;--sub:#a2b0bd;--faint:#7d8b98;
+  --line:#26313d;--line2:#1f2833;--accent:#5f9bea;--accent-ink:#8bb8f2;--accent-soft:#182636;
+  --mark:#f0a94b;--mark-soft:#3a2c17;--good:#3fc08a;--good-soft:#12271f;--shadow:0,0,0;}
+:root[data-theme="light"]{--ground:#eef1f5;--surface:#ffffff;--surface2:#f7f9fb;--ink:#16212d;--sub:#54636f;--faint:#8695a2;
+  --line:#e2e8ee;--line2:#eef2f6;--accent:#2f6fd6;--accent-ink:#1f5bbd;--accent-soft:#eaf1fc;
+  --mark:#e2892a;--mark-soft:#fbefd9;--good:#1f9d6b;--good-soft:#e7f5ee;--shadow:26,44,66;}
+*{box-sizing:border-box}
+html,body{overflow-x:hidden}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--ground);color:var(--ink);
+  font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN",system-ui,sans-serif;
+  font-weight:500;line-height:1.95;letter-spacing:.01em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{max-width:940px;margin:0 auto;padding:0 22px}
+h1,h2,h3{line-height:1.4;text-wrap:balance;margin:0}
+p{margin:0}
+a{color:var(--accent);text-decoration:none}
+.eyebrow{font-size:.74rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+
+/* masthead */
+.mast{background:radial-gradient(120% 150% at 90% -30%,rgba(47,111,214,.14),transparent 60%),linear-gradient(180deg,var(--surface),var(--surface2));border-bottom:1px solid var(--line)}
+.mast .wrap{padding:60px 22px 42px}
+.brandmark{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:.9rem;margin-bottom:18px}
+.brandmark .dot{width:24px;height:24px;border-radius:7px;background:linear-gradient(135deg,#2f6fd6,#18b7a6)}
+.mast h1{font-size:clamp(2rem,5.2vw,3.1rem);font-weight:800;letter-spacing:-.01em;margin:.1em 0 .35em}
+.mast h1 .en{display:block;font-size:.4em;letter-spacing:.24em;color:var(--accent);font-weight:800;margin-bottom:.35em}
+.mast .lead{max-width:38em;color:var(--sub);font-size:1.05rem}
+.metarow{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.metarow .chip{display:flex;gap:8px;align-items:baseline;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:.85rem}
+.metarow .chip b{font-weight:800}.metarow .chip span{color:var(--faint);font-size:.76rem;font-weight:700;letter-spacing:.04em}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:2px;overflow-x:auto;padding:8px 22px;scrollbar-width:none}
+.nav .wrap::-webkit-scrollbar{display:none}
+.nav a{white-space:nowrap;color:var(--sub);font-weight:700;font-size:.85rem;padding:7px 12px;border-radius:9px}
+.nav a:hover{background:var(--surface2);color:var(--ink)}
+
+section{padding:52px 0}
+section+section{border-top:1px solid var(--line2)}
+.sechead{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.sechead .num{flex:none;width:44px;height:44px;border-radius:13px;background:var(--accent);color:#fff;font-weight:800;font-size:1.15rem;display:grid;place-items:center;box-shadow:0 10px 22px -10px rgba(47,111,214,.7)}
+.sechead h2{font-size:clamp(1.4rem,3.3vw,1.85rem);font-weight:800;letter-spacing:-.01em}
+.sechead .lbl{font-size:.72rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:2px}
+
+.prose{max-width:64ch;font-size:1.04rem;color:var(--ink)}
+.prose p+p{margin-top:1.1em}
+.prose b,.prose strong{font-weight:800}
+.prose .em{color:var(--accent-ink);font-weight:800}
+.lead-p{color:var(--sub);font-size:1.05rem;max-width:64ch}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+@media(max-width:840px){.grid2{grid-template-columns:1fr;gap:20px}}
+
+.kbd{font-family:inherit;font-weight:800;font-size:.86em;background:var(--surface);border:1px solid var(--line);border-bottom-width:2px;border-radius:7px;padding:1px 8px;color:var(--ink)}
+.why{display:flex;gap:12px;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--mark);border-radius:12px;padding:14px 16px;margin-top:18px}
+.why .h{font-weight:800;color:var(--ink);margin-bottom:2px}
+.why .b{color:var(--sub);font-size:.95rem}
+.why .ic{flex:none;font-weight:800;color:var(--mark)}
+.callout{background:var(--good-soft);border:1px solid color-mix(in srgb,var(--good) 30%,transparent);border-radius:12px;padding:14px 16px;margin-top:18px;font-size:.96rem}
+.callout b{color:var(--good);font-weight:800}
+
+.steps{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.steps li{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;font-size:1rem}
+.steps .k{width:26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);font-weight:800;font-size:.85rem;display:grid;place-items:center;margin-top:2px}
+
+/* shot + browser frame */
+.shot{position:sticky;top:64px}
+@media(max-width:840px){.shot{position:static}}
+.browser{border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -34px rgba(var(--shadow),.55);background:#fff}
+.browser .bar{display:flex;align-items:center;gap:8px;background:#e9edf1;padding:9px 12px;border-bottom:1px solid #dce1e7}
+.browser .bar .dots{display:flex;gap:6px}
+.browser .bar .dots i{width:11px;height:11px;border-radius:50%;display:block}
+.browser .bar .dots i:nth-child(1){background:#f0645f}.browser .bar .dots i:nth-child(2){background:#f5bd4f}.browser .bar .dots i:nth-child(3){background:#61c454}
+.browser .bar .url{flex:1;background:#fff;border-radius:7px;height:24px;display:flex;align-items:center;padding:0 12px;color:#7a8894;font-size:12px;font-family:system-ui,sans-serif}
+.browser .bar .url::before{content:"";flex:none;width:11px;height:11px;margin-right:7px;background:currentColor;opacity:.5;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 1.5A4.5 4.5 0 0 0 7.5 6v2.5H6.5A1.5 1.5 0 0 0 5 10v9a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-9a1.5 1.5 0 0 0-1.5-1.5h-1V6A4.5 4.5 0 0 0 12 1.5Zm2.5 7h-5V6a2.5 2.5 0 0 1 5 0Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 1.5A4.5 4.5 0 0 0 7.5 6v2.5H6.5A1.5 1.5 0 0 0 5 10v9a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-9a1.5 1.5 0 0 0-1.5-1.5h-1V6A4.5 4.5 0 0 0 12 1.5Zm2.5 7h-5V6a2.5 2.5 0 0 1 5 0Z'/%3E%3C/svg%3E") center/contain no-repeat}
+.cap{display:flex;align-items:center;gap:8px;color:var(--faint);font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin:14px 2px 0}
+.cap::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mark)}
+
+/* ===== Chatwork recreation (always light) ===== */
+.cw{--ci:#2b333b;--cs:#7a8894;--cl:#e6e9ec;--cbg:#fff;--cside:#f5f6f8;--csel:#e9f1fc;--cblue:#2b8fe0;--cgreen:#5bb85f;
+  font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI",Meiryo,system-ui,sans-serif;color:var(--ci);background:var(--cbg);
+  font-weight:500;line-height:1.55;font-size:12.5px}
+.cw .top{display:flex;align-items:center;gap:10px;padding:8px 11px;border-bottom:1px solid var(--cl)}
+.cw .logo{display:flex;align-items:center;gap:6px;font-weight:800;font-size:12.5px}
+.cw .logo i{width:17px;height:17px;border-radius:5px;background:#f15b5b;position:relative;display:inline-block}
+.cw .logo i::after{content:"";position:absolute;inset:5px 4px;border-bottom:2px solid #fff;border-radius:0 0 6px 6px}
+.cw .sch{flex:1;background:#eef1f4;border-radius:6px;height:24px;display:flex;align-items:center;padding:0 10px;color:#9aa6b1;font-size:11.5px}
+.cw .me{display:flex;align-items:center;gap:6px}
+.cw .body{display:flex;min-height:200px}
+.cw .side{width:172px;background:var(--cside);border-right:1px solid var(--cl);padding:7px;flex:none}
+.cw .side .tabs{display:flex;gap:4px;margin-bottom:7px}
+.cw .side .tabs span{font-size:10px;color:var(--cs);background:#fff;border:1px solid var(--cl);border-radius:5px;padding:3px 7px}
+.cw .it{display:flex;align-items:center;gap:7px;padding:6px;border-radius:6px}
+.cw .it .nm{font-size:11.5px;color:#465059;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cw .it.sel{background:var(--csel);box-shadow:inset 2px 0 0 var(--cblue)}
+.cw .main{flex:1;display:flex;flex-direction:column;min-width:0}
+.cw .mhead{display:flex;align-items:center;gap:8px;padding:8px 11px;border-bottom:1px solid var(--cl)}
+.cw .mhead .gt{font-weight:800;font-size:12.5px}.cw .mhead .sp{flex:1}
+.cw .mhead .inv{background:#f0f3f6;border:1px solid var(--cl);border-radius:5px;padding:2px 9px;font-size:10.5px;color:#5c6771}
+.cw .msgs{flex:1;padding:11px}
+.cw .compose{border-top:1px solid var(--cl);padding:8px 10px}
+.cw .tools{display:flex;align-items:center;gap:3px;margin-bottom:7px}
+.cw .tb{display:inline-flex;align-items:center;justify-content:center;height:25px;min-width:25px;padding:0 7px;border-radius:6px;color:#6f7c88;font-size:11.5px;font-weight:700}
+.cw .tb svg{width:14px;height:14px}
+.cw .tb.to{font-weight:800;color:#5c6771}
+.cw .sp{flex:1}
+.cw .cbox{border:1px solid var(--cl);border-radius:6px;background:#fbfcfd;font-size:12px;padding:9px 11px;color:#39424b}
+.cw .cbox.ph{color:#9aa6b1}
+.cw .crow{display:flex;align-items:center;gap:8px;margin-top:7px}
+.cw .chk{font-size:10.5px;color:var(--cs);display:flex;align-items:center;gap:5px}
+.cw .chk i{width:12px;height:12px;border:1px solid #c3ccd4;border-radius:3px}
+.cw .send{background:var(--cgreen);color:#fff;font-weight:800;font-size:11.5px;border-radius:6px;padding:7px 17px}
+.cw .send.off{background:#cfd6dc}
+.cw .m{display:flex;gap:9px}.cw .m+.m{margin-top:13px}
+.cw .m .who{display:flex;align-items:baseline;gap:6px;margin-bottom:2px}
+.cw .m .who b{font-size:12px}.cw .m .who .id{color:var(--cs);font-size:10.5px}.cw .m .who .tm{color:#aab4bd;font-size:10.5px;margin-left:auto}
+.cw .badge-to{background:var(--cblue);color:#fff;font-weight:800;font-size:10px;border-radius:4px;padding:2px 6px}
+.cw .tag-to{display:flex;width:fit-content;max-width:100%;align-items:center;gap:6px;margin-bottom:5px}
+.cw .re{display:flex;width:fit-content;max-width:100%;align-items:center;gap:6px;background:#eef1f3;border-radius:5px;padding:3px 8px;font-size:10.5px;color:#5c6771;margin-bottom:5px}
+.cw .re .r{color:#4f9a46;font-weight:800}
+.cw .lk{display:flex;width:fit-content;max-width:100%;align-items:center;gap:6px;margin-bottom:5px;font-size:11px}
+.cw .lk .pill{background:#fbeecb;color:#977a1c;border-radius:4px;padding:2px 7px;font-weight:800;font-size:10px}
+.cw .lk a{color:#2f7fd0}
+.cw .bd{font-size:12px;color:#39424b}
+.cw .quote{border-left:3px solid #cdd6de;background:#f6f8fa;border-radius:0 6px 6px 0;padding:6px 10px;margin-bottom:5px;color:#6b7680;font-size:11px}
+.cw .react{display:inline-flex;gap:4px;margin-top:6px;background:#f1f4f6;border-radius:20px;padding:2px 8px;font-size:10.5px;color:#6b7680}
+.cw .acts{display:inline-flex;gap:2px;background:#fff;border:1px solid var(--cl);border-radius:8px;padding:3px;box-shadow:0 6px 16px -8px rgba(20,40,60,.35)}
+.cw .acts .a{display:flex;align-items:center;gap:5px;font-size:10.5px;color:#5c6771;font-weight:700;padding:5px 8px;border-radius:6px}
+.cw .acts .a svg{width:12px;height:12px}
+.cw .pop{width:200px;background:#fff;border:1px solid var(--cl);border-radius:9px;box-shadow:0 12px 28px -12px rgba(20,40,60,.4);padding:7px}
+.cw .pop .ph{font-size:10.5px;color:var(--cs);padding:4px 6px 7px}
+.cw .pop .pi{display:flex;align-items:center;gap:8px;padding:6px;border-radius:6px}
+.cw .pop .pi .nm{font-size:11.5px}
+.cw .pop .pi .ck{margin-left:auto;width:14px;height:14px;border:1px solid #c3ccd4;border-radius:3px}
+.cw .pop .pi.on{background:#f2f8fe}.cw .pop .pi.on .ck{background:var(--cblue);border-color:var(--cblue)}
+.cw .file{display:flex;align-items:center;gap:10px;border:1px solid var(--cl);border-radius:8px;padding:9px 11px;background:#fbfcfd;max-width:300px}
+.cw .file .ic{width:28px;height:32px;border-radius:5px;background:#e9eef3;display:grid;place-items:center;color:#8a97a3;font-size:9px;font-weight:800;flex:none}
+.cw .file .fn{font-size:11.5px;font-weight:700}.cw .file .fs{font-size:10.5px;color:var(--cs)}
+/* realistic avatars */
+.av{border-radius:7px;flex:none;display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1;color:#fff;font-weight:800;font-size:12px;overflow:hidden}
+.av.s{width:24px;height:24px;font-size:11px;border-radius:6px}.av.m{width:30px;height:30px;font-size:13px}.av.l{width:32px;height:32px;font-size:14px}
+.g1{background:linear-gradient(135deg,#4f8ede,#3a6fc0)}.g2{background:linear-gradient(135deg,#e2896b,#cf6b4f)}
+.g3{background:linear-gradient(135deg,#5bb98d,#3f9e78)}.g4{background:linear-gradient(135deg,#c98ad0,#a86bce)}
+.g5{background:linear-gradient(135deg,#e0b256,#caa021)}.g6{background:linear-gradient(135deg,#7f93a3,#5f7383)}
+
+/* annotation */
+.spot{position:relative;border-radius:8px;outline:2.5px solid var(--mark);outline-offset:3px;box-shadow:0 0 0 6px var(--mark-soft)}
+.pin{position:absolute;top:-13px;right:-13px;width:23px;height:23px;border-radius:50%;background:var(--mark);color:#fff;font-weight:800;font-size:12.5px;display:grid;place-items:center;font-family:"M PLUS Rounded 1c",sans-serif;box-shadow:0 3px 8px -1px rgba(210,120,20,.6);z-index:3}
+.pin.lft{right:auto;left:-13px}.pin.bl{top:auto;bottom:-13px}
+.cw .re .r{display:inline-flex;align-items:center}
+.cw .re .r svg{width:12px;height:12px;margin-right:4px}
+.themebtn svg{width:14px;height:14px;vertical-align:-2px;margin-right:6px}
+.sechead .num svg{width:22px;height:22px}
+.check .b svg{width:14px;height:14px}
+.why .ic svg{width:15px;height:15px;display:block}
+
+/* worked example breakdown */
+.brk{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.brk .r{display:grid;grid-template-columns:32px 1fr;gap:13px;background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:14px 16px}
+.brk .r .n{width:30px;height:30px;border-radius:9px;background:var(--mark);color:#fff;font-weight:800;display:grid;place-items:center}
+.brk .r .t{font-weight:800;margin-bottom:2px}
+.brk .r .t small{color:var(--faint);font-weight:700;font-size:.74em;margin-left:8px;letter-spacing:.02em}
+.brk .r .d{color:var(--sub);font-size:.95rem}
+
+/* checklist */
+.check{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+@media(max-width:720px){.check{grid-template-columns:1fr}}
+.check .c{display:flex;gap:11px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:14px 16px}
+.check .c .b{flex:none;width:24px;height:24px;border-radius:7px;background:var(--good-soft);color:var(--good);display:grid;place-items:center;font-weight:800;margin-top:1px}
+.check .c .t{font-weight:700;font-size:.98rem}.check .c .t span{display:block;color:var(--sub);font-weight:500;font-size:.86rem;margin-top:2px}
+
+.contact{background:radial-gradient(120% 160% at 100% 0%,rgba(47,111,214,.10),transparent 55%),var(--surface);border:1px solid var(--line);border-radius:20px;padding:32px}
+.contact h3{font-size:1.2rem;font-weight:800;margin-bottom:4px}
+.contact .who{font-size:1.4rem;font-weight:800;margin:12px 0 2px}
+.contact .dl{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;margin-top:14px;font-size:1rem}
+.contact .dl dt{color:var(--faint);font-size:.78rem;font-weight:800;letter-spacing:.05em;align-self:center}
+.contact .dl dd{margin:0;font-weight:800;font-variant-numeric:tabular-nums}
+
+footer{padding:36px 0 60px;color:var(--faint);font-size:.84rem;border-top:1px solid var(--line2)}
+.reveal{opacity:0;transform:translateY(14px)}
+.reveal.in{opacity:1;transform:none;transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+.themebtn{position:fixed;right:16px;bottom:16px;z-index:60;background:var(--surface);border:1px solid var(--line);color:var(--sub);border-radius:999px;padding:9px 15px;font-family:inherit;font-weight:800;font-size:.82rem;cursor:pointer;box-shadow:0 8px 22px -10px rgba(var(--shadow),.5)}
+</style>
+
+<header class="mast"><div class="wrap">
+  <div class="brandmark"><span class="dot"></span>株式会社協和テクニカ</div>
+  <h1><span class="en">CHATWORK · MESSAGE GUIDE</span>メッセージの送り方</h1>
+  <p class="lead">Chatworkの一番よく使う操作が「メッセージを送る」ことです。ただ送るだけでなく、<b>誰あて・何の件かが一目で伝わる送り方</b>を、実際の画面（イメージ）とともに、順を追ってていねいに説明します。</p>
+  <div class="metarow">
+    <div class="chip"><span>発行</span><b>株式会社 協和テクニカ</b></div>
+    <div class="chip"><span>お渡し先</span><b>株式会社 伊勢崎機械製作所 様</b></div>
+    <div class="chip"><span>対象</span><b>はじめての方</b></div>
+  </div>
+</div></header>
+
+<nav class="nav"><div class="wrap">
+  <a href="#s1">1. 送信の基本</a>
+  <a href="#s2">2. TO（宛先）</a>
+  <a href="#s3">3. 返信</a>
+  <a href="#s4">4. 引用</a>
+  <a href="#s5">5. メッセージリンク</a>
+  <a href="#s6">6. ファイル添付</a>
+  <a href="#s7">7. お手本メッセージ</a>
+  <a href="#s8">送信前チェック</a>
+</div></nav>
+
+<main class="wrap">
+
+<!-- 1 基本 -->
+<section id="s1" class="reveal"><div class="grid2">
+  <div>
+    <div class="sechead"><div class="num">1</div><div><span class="lbl">Basic</span><h2>まずは「送信」の基本</h2></div></div>
+    <div class="prose">
+      <p>画面下の<b>入力欄</b>に文章を書き、右下の<b class="em">「送信」</b>ボタンを押すと、メッセージが送られます。これが一番の基本です。メールのような宛名・時候の挨拶・署名は必要ありません。用件から書いて大丈夫です。</p>
+      <p><b>送信するには</b> <span class="kbd">Shift</span>＋<span class="kbd">Enter</span>、または右下の<b>「送信」ボタン</b>を押します。<span class="kbd">Enter</span> だけを押した場合は<b>改行</b>（行が変わるだけ）です。<br>※入力欄の右にある<b>「Enterで送信」</b>にチェックを入れると、<span class="kbd">Enter</span> キーだけで送信できるようになります（この設定のときは、改行が <span class="kbd">Shift</span>＋<span class="kbd">Enter</span> になります）。</p>
+    </div>
+    <ol class="steps">
+      <li><span class="k">1</span><div><b>入力欄</b>に本文を入力する。</div></li>
+      <li><span class="k">2</span><div>右下の<b>「送信」</b>を押す（送られると、上のやりとりに自分の発言が並びます）。</div></li>
+    </ol>
+    <div class="why"><span class="ic">?</span><div><div class="h">送信ボタンが灰色のとき</div><div class="b">入力欄が空のときは送信ボタンが押せません。文字を入力すると緑色になり、押せるようになります。</div></div></div>
+  </div>
+  <div class="shot">
+    <div class="browser"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">chatwork.com</span></div>
+      <div class="cw"><div class="compose" style="border-top:0;padding:12px">
+        <div class="tools"><span class="tb to">TO</span><span class="tb">引用</span><span class="tb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></span><span class="sp"></span></div>
+        <div class="cbox spot">先ほどの図面、拝受いたしました。ありがとうございます。<span class="pin">1</span></div>
+        <div class="crow"><span class="chk"><i></i>Enterで送信</span><span class="sp"></span><span class="send spot">送信<span class="pin">2</span></span></div>
+      </div></div>
+    </div>
+    <div class="cap">入力欄と送信ボタン</div>
+  </div>
+</div></section>
+
+<!-- 2 TO -->
+<section id="s2" class="reveal"><div class="grid2">
+  <div>
+    <div class="sechead"><div class="num">2</div><div><span class="lbl">To</span><h2>「TO」で“誰あて”をはっきりさせる</h2></div></div>
+    <div class="prose">
+      <p>グループチャットには複数の人が参加しています。全員に流れるため、<b>「この人に読んでほしい」</b>という相手がいるときは<b class="em">TO</b>を付けます。相手には通知が届き、本文の先頭に青い <b>TO</b> ラベルが表示されるので、誰あての連絡かがひと目で分かります。</p>
+      <p>入力欄の上の<b>「TO」</b>を押すと、参加者の一覧が出ます。宛先にしたい人を選び、そのまま本文を書いて送信します。<b>複数の人</b>を宛先にしたいときは、続けて別の人もクリックすれば、まとめて選べます。</p>
+    </div>
+    <ol class="steps">
+      <li><span class="k">1</span><div>入力欄の上の<b>「TO」</b>を押す。</div></li>
+      <li><span class="k">2</span><div>一覧から<b>宛先の相手</b>を選ぶ（複数可）。</div></li>
+      <li><span class="k">3</span><div>本文を書いて<b>送信</b>。先頭に青い <b>TO</b> が付きます。</div></li>
+    </ol>
+    <div class="callout"><b>使いどころ　</b>「〇〇さんに確認したい」「この件は△△さん宛て」というとき。逆に、全員への連絡や雑談ではTOは不要です。</div>
+  </div>
+  <div class="shot">
+    <div class="browser"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">chatwork.com</span></div>
+      <div class="cw">
+        <div class="compose" style="border-top:0;padding:11px 10px 12px">
+          <div class="tools"><span class="tb to spot" style="color:#fff;background:var(--cblue)">TO<span class="pin">1</span></span><span class="tb">引用</span><span class="sp"></span></div>
+          <div class="pop spot" style="margin:6px 0 2px"><span class="pin">2</span>
+            <div class="ph">宛先を選択</div>
+            <div class="pi on"><span class="av s g1">田</span><span class="nm">東西金属工業 田中さん</span><span class="ck"></span></div>
+            <div class="pi"><span class="av s g3">鈴</span><span class="nm">東西金属工業 鈴木さん</span><span class="ck"></span></div>
+            <div class="pi"><span class="av s g5">山</span><span class="nm">協和テクニカ 山本</span><span class="ck"></span></div>
+          </div>
+        </div>
+        <div class="msgs" style="border-top:1px solid var(--cl)">
+          <div class="m"><span class="av m g5">山</span><div>
+            <div class="who"><b>協和テクニカ 山本</b><span class="id">[210]</span><span class="tm">10:24</span></div>
+            <div class="tag-to spot"><span class="badge-to">TO</span><span style="font-size:11.5px;font-weight:700">東西金属工業 田中さん</span><span class="pin">3</span></div>
+            <div class="bd">お世話になっております。図面の件、承知いたしました。</div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+    <div class="cap">TOの選択と、送られた結果</div>
+  </div>
+</div></section>
+
+<!-- 3 返信 -->
+<section id="s3" class="reveal"><div class="grid2">
+  <div>
+    <div class="sechead"><div class="num">3</div><div><span class="lbl">Reply</span><h2>「返信」で“どの発言への返事か”をつなぐ</h2></div></div>
+    <div class="prose">
+      <p>TOが「誰あて」を示すのに対し、<b class="em">返信</b>は「<b>どの発言に対する返事か</b>」をひもづけます。会話が増えても話が混ざらず、あとから読み返す人も経緯を追えます。</p>
+      <p>返信したい発言の上に<b>マウスを合わせる</b>と、小さなメニューが出ます。その中の<b>「返信」</b>を押すと、自動で相手あて（TO）と「返信元」が付いた状態になるので、本文を書いて送信します。送信後の発言に付く <b>RE 返信元</b> をクリックすると、元の発言へジャンプできます。</p>
+    </div>
+    <ol class="steps">
+      <li><span class="k">1</span><div>返信したい発言に<b>カーソルを合わせる</b>。</div></li>
+      <li><span class="k">2</span><div>出てきたメニューの<b>「返信」</b>を押す。</div></li>
+      <li><span class="k">3</span><div>本文を書いて送信。<b>RE 返信元</b> が付きます。</div></li>
+    </ol>
+    <div class="why"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 9.5h14M5 14.5h14M16.5 4 7.5 20"/></svg></span><div><div class="h">TOと返信のちがい</div><div class="b">TO＝相手を指定するだけ。返信＝相手の指定に加えて「どの発言への返事か」まで残る。迷ったら返信が親切です。</div></div></div>
+  </div>
+  <div class="shot">
+    <div class="browser"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">chatwork.com</span></div>
+      <div class="cw"><div class="msgs">
+        <div class="m"><span class="av m g1">田</span><div style="width:100%">
+          <div class="who"><b>東西金属工業 田中</b><span class="id">[184]</span><span class="tm">10:18</span></div>
+          <div class="bd">ブラケットの図面を送付します。ご確認をお願いいたします。</div>
+          <div style="margin-top:8px" class="acts spot"><span class="pin">1</span>
+            <span class="a">編集</span><span class="a">リアクション</span>
+            <span class="a" style="color:#2b8fe0;background:#eaf4fd">返信<span class="pin bl">2</span></span>
+            <span class="a">引用</span><span class="a">タスク</span><span class="a">リンク</span></div>
+        </div></div>
+        <div class="m"><span class="av m g5">山</span><div>
+          <div class="who"><b>協和テクニカ 山本</b><span class="id">[210]</span><span class="tm">10:26</span></div>
+          <div class="re spot"><span class="r">RE 返信元</span> 東西金属工業 田中さん<span class="pin">3</span></div>
+          <div class="bd">拝見しました。1点、板厚についてご相談させてください。</div>
+        </div></div>
+      </div></div>
+    </div>
+    <div class="cap">発言メニュー →「返信」</div>
+  </div>
+</div></section>
+
+<!-- 4 引用 -->
+<section id="s4" class="reveal"><div class="grid2">
+  <div>
+    <div class="sechead"><div class="num">4</div><div><span class="lbl">Quote</span><h2>「引用」で相手の文をそのまま示す</h2></div></div>
+    <div class="prose">
+      <p><b class="em">引用</b>は、相手の発言の<b>文章そのものを引っぱってきて</b>、それに対して答える機能です。「どの一文に対して言っているか」をはっきりさせたいときに便利です。</p>
+      <p>発言にカーソルを合わせ、メニューの<b>「引用」</b>を押すと、その文が入力欄に自動で入ります（前後に印が付きます）。あとは、その下に自分の返事を書いて送信するだけです。返信が「発言まるごとへの返事」なのに対し、引用は「<b>特定の文への返事</b>」に向いています。</p>
+    </div>
+    <div class="callout"><b>ワンポイント　</b>引用と返信は組み合わせられます。長い発言のうち一部だけを引用しつつ、返信でひもづければ、より正確に伝わります。</div>
+  </div>
+  <div class="shot">
+    <div class="browser"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">chatwork.com</span></div>
+      <div class="cw">
+        <div class="msgs" style="padding-bottom:6px">
+          <div class="m"><span class="av m g1">田</span><div style="width:100%">
+            <div class="who"><b>東西金属工業 田中</b><span class="tm">10:30</span></div>
+            <div class="bd">数量は各100個、納期は8月20日でお願いできますか。</div>
+            <div style="margin-top:8px" class="acts"><span class="a">リアクション</span>
+              <span class="a spot" style="color:#5c6771"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 7h4v6H8l-1 4H5l1-4V7Zm8 0h4v6h-3l-1 4h-2l1-4V7Z"/></svg>引用<span class="pin bl">1</span></span>
+              <span class="a">タスク</span><span class="a">リンク</span></div>
+          </div></div>
+        </div>
+        <div class="compose">
+          <div class="tools"><span class="tb to">TO</span><span class="tb" style="background:#eef1f4">引用</span><span class="sp"></span></div>
+          <div class="cbox spot" style="padding:8px 10px"><span class="pin">2</span>
+            <div class="quote" style="margin-bottom:6px">数量は各100個、納期は8月20日でお願いできますか。</div>
+            数量は問題ございません。納期のみ8月22日でご相談させてください。</div>
+          <div class="crow"><span class="chk"><i></i>Enterで送信</span><span class="sp"></span><span class="send">送信</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="cap">「引用」を押すと本文が入力欄へ</div>
+  </div>
+</div></section>
+
+<!-- 5 リンク -->
+<section id="s5" class="reveal"><div class="grid2">
+  <div>
+    <div class="sechead"><div class="num">5</div><div><span class="lbl">Message Link</span><h2>「メッセージリンク」で“どの件か”を指す</h2></div></div>
+    <div class="prose">
+      <p>だいぶ前の話や、別の話題を引き合いに出すとき、口頭で「例の件ですが…」と言っても伝わりにくいものです。そこで<b class="em">メッセージリンク</b>を使います。元の発言のリンク（URL）を貼るだけで、相手はそれを押せば当時のやりとりへ一足で戻れます。</p>
+      <p>元の発言にカーソルを合わせ、メニューの<b>「リンク」</b>を押すとURLがコピーされます。あとは新しいメッセージに<b>貼り付け</b>、「〜の件です」と一言添えて送るだけ。「何の件か」を探させずに済みます。</p>
+    </div>
+    <ol class="steps">
+      <li><span class="k">1</span><div>元の発言のメニューで<b>「リンク」</b>を押す（URLがコピーされます）。</div></li>
+      <li><span class="k">2</span><div>新しいメッセージに<b>貼り付け</b>る。</div></li>
+      <li><span class="k">3</span><div><b>一言添えて</b>送信する。</div></li>
+    </ol>
+  </div>
+  <div class="shot">
+    <div class="browser"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">chatwork.com</span></div>
+      <div class="cw"><div class="msgs">
+        <div class="m"><span class="av m g1">田</span><div style="width:100%">
+          <div class="who"><b>東西金属工業 田中</b><span class="tm">7/24</span></div>
+          <div class="bd" style="color:#8a97a3">（3週間前のやりとり）表面処理はユニクロメッキで…</div>
+          <div style="margin-top:8px" class="acts"><span class="a">リアクション</span><span class="a">引用</span>
+            <span class="a spot" style="color:#977a1c;background:#fbeecb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>リンク<span class="pin bl">1</span></span>
+            <span class="a">タスク</span></div>
+        </div></div>
+        <div class="m"><span class="av m g5">山</span><div>
+          <div class="who"><b>協和テクニカ 山本</b><span class="tm">10:40</span></div>
+          <div class="lk spot"><span class="pill">リンク</span><a>https://www.chatwork.com/…（表面処理の件）</a><span class="pin">2</span></div>
+          <div class="bd">こちらの件、ユニクロメッキで確定いたしました。</div>
+        </div></div>
+      </div></div>
+    </div>
+    <div class="cap">リンクを貼って“件”を示す</div>
+  </div>
+</div></section>
+
+<!-- 6 ファイル -->
+<section id="s6" class="reveal"><div class="grid2">
+  <div>
+    <div class="sechead"><div class="num">6</div><div><span class="lbl">File</span><h2>ファイルを送る</h2></div></div>
+    <div class="prose">
+      <p>図面・PDF・写真は、そのまま送れます。入力欄の上の<b>クリップ（ファイルを留める形）のアイコン</b>を押してファイルを選ぶか、ファイルを入力欄に<b>ドラッグ＆ドロップ</b>するだけです。メールのように容量やあて先を気にする必要はありません。</p>
+      <p>送ったファイルは相手の画面でそのままプレビューでき、あとから<b>検索</b>して見つけることもできます。</p>
+    </div>
+    <div class="why"><span class="ic">!</span><div><div class="h">送る前にひと言</div><div class="b">ファイルだけをぽつんと送るより、「図面をお送りします。ご確認ください」と添えると親切です。TOや返信と組み合わせると、より伝わります。</div></div></div>
+  </div>
+  <div class="shot">
+    <div class="browser"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">chatwork.com</span></div>
+      <div class="cw"><div class="compose" style="border-top:0;padding:12px">
+        <div class="tools"><span class="tb to">TO</span><span class="tb">引用</span>
+          <span class="tb spot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg><span class="pin">1</span></span><span class="sp"></span></div>
+        <div class="file spot" style="margin:8px 0 2px"><span class="pin">2</span><span class="ic">PDF</span><div><div class="fn">ブラケット図面_A-102.pdf</div><div class="fs">1.2 MB</div></div></div>
+        <div class="crow"><span class="chk"><i></i>Enterで送信</span><span class="sp"></span><span class="send">送信</span></div>
+      </div></div>
+    </div>
+    <div class="cap">クリップから添付</div>
+  </div>
+</div></section>
+
+<!-- 7 お手本（例.pdfの応用） -->
+<section id="s7" class="reveal">
+  <div class="sechead"><div class="num">7</div><div><span class="lbl">Putting it together</span><h2>4つを組み合わせた「お手本メッセージ」</h2></div></div>
+  <p class="lead-p" style="margin-bottom:22px">ここまでの <b>TO・返信・リンク・本文</b> を1つにまとめると、下のような“伝わるメッセージ”になります。実際のやりとりを想定した applied な例です。① から ④ の順に、それぞれが何を示しているかを読み解いてみましょう。</p>
+  <div class="grid2">
+    <div class="shot" style="position:static">
+      <div class="browser"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">chatwork.com &nbsp;›&nbsp; 協和テクニカ × 東西金属工業</span></div>
+        <div class="cw">
+          <div class="mhead"><span class="av s g6">グ</span><span class="gt">協和テクニカ × 東西金属工業</span><span class="sp"></span><span class="inv">招待</span></div>
+          <div class="msgs">
+            <div class="m"><span class="av m g5">山</span><div style="width:100%">
+              <div class="who"><b>協和テクニカ 山本</b><span class="id">[210]</span><span class="tm">10:45</span></div>
+              <div class="lk spot"><span class="pill">リンク</span><a>https://www.chatwork.com/…（板厚ご相談の件）</a><span class="pin">3</span></div>
+              <div class="re spot"><span class="r">RE 返信元</span> 東西金属工業 田中さん<span class="pin">2</span></div>
+              <div class="tag-to spot"><span class="badge-to">TO</span><span style="font-size:11.5px;font-weight:700">東西金属工業 田中さん</span><span class="pin">1</span></div>
+              <div class="bd spot" style="padding:3px 0"><span class="pin lft">4</span>お世話になっております。<br>板厚は t2.0 で問題ございません。納期は 8月22日 で進めさせていただきます。<br>引き続きよろしくお願いいたします。</div>
+            </div></div>
+          </div>
+        </div>
+      </div>
+      <div class="cap">お手本（すべて架空の会社・氏名です）</div>
+    </div>
+    <div>
+      <div class="brk">
+        <div class="r"><span class="n">1</span><div><div class="t">TO <small>だれに</small></div><div class="d">この連絡を一番読んでほしい相手（田中さん）を指定。先頭に青い <b>TO</b> が付きます。</div></div></div>
+        <div class="r"><span class="n">2</span><div><div class="t">返信元（RE） <small>どの発言へ</small></div><div class="d">「板厚のご相談」という田中さんの発言への返事だと、ひもづけています。</div></div></div>
+        <div class="r"><span class="n">3</span><div><div class="t">メッセージリンク <small>なんの件</small></div><div class="d">関連する前の話のリンクを添え、「どの件か」を一足でたどれるようにしています。</div></div></div>
+        <div class="r"><span class="n">4</span><div><div class="t">本文 <small>結論から</small></div><div class="d">「t2.0で問題なし・納期は8/22」と、結論を先に。読んだ相手がすぐ判断できます。</div></div></div>
+      </div>
+      <div class="callout" style="margin-top:16px"><b>これが“応用”の型です　</b>いつも4つ全部が要るわけではありません。「誰あて（TO）」と「結論から書く本文」の2つだけでも、ぐっと伝わりやすくなります。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 チェックリスト -->
+<section id="s8" class="reveal">
+  <div class="sechead"><div class="num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4.5 4.5L19 7"/></svg></div><div><span class="lbl">Before you send</span><h2>送信前の5秒チェック</h2></div></div>
+  <p class="lead-p" style="margin-bottom:6px">送る前に、次のことをさっと確認するだけで、行き違いがぐっと減ります。</p>
+  <div class="check">
+    <div class="c"><span class="b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4.5 4.5L19 7"/></svg></span><div class="t">宛先は合っている？<span>特定の人に読んでほしいなら TO を付けたか。</span></div></div>
+    <div class="c"><span class="b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4.5 4.5L19 7"/></svg></span><div class="t">どの件か伝わる？<span>返事なら「返信」、別件なら「リンク」でひもづけたか。</span></div></div>
+    <div class="c"><span class="b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4.5 4.5L19 7"/></svg></span><div class="t">結論は先頭にある？<span>要点→補足の順。長い相談は電話も併用。</span></div></div>
+    <div class="c"><span class="b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4.5 4.5L19 7"/></svg></span><div class="t">ファイルの説明はある？<span>「〇〇をお送りします」と一言添えたか。</span></div></div>
+  </div>
+</section>
+
+<!-- 連絡先 -->
+<section id="contact" class="reveal">
+  <div class="contact">
+    <span class="eyebrow">Support</span>
+    <h3 style="margin-top:8px">使い方でご不明な点は、お気軽にどうぞ</h3>
+    <p class="lead-p" style="margin-top:2px">操作のご質問も、「こう使いたい」のご相談も歓迎します。</p>
+    <div class="who">髙橋 知優 <span style="font-size:.62em;font-weight:700;color:var(--sub)">（たかはし ともひろ）</span></div>
+    <div style="color:var(--sub);font-size:.94rem">株式会社協和テクニカ　管理本部 営業管理部</div>
+    <dl class="dl">
+      <dt>電話（携帯）</dt><dd>090-2492-3748</dd>
+      <dt>メール</dt><dd>t-takahashi@kyowa-tech.com</dd>
+    </dl>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+  掲載の会社名・氏名・メッセージはすべて説明用の<b>架空の例</b>で、画面は Chatwork を再現したイメージです（実際の画面とは細部が異なる場合があります）。<br>
+  Chatwork は Chatwork株式会社の登録商標です。／ 発行：株式会社協和テクニカ（2026年7月）
+</div></footer>
+
+<button class="themebtn" id="tt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg>表示切替</button>
+<script>
+(function(){
+  var b=document.getElementById('tt');
+  b.addEventListener('click',function(){var r=document.documentElement;
+    var cur=r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+    r.setAttribute('data-theme',cur==='dark'?'light':'dark');});
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+  }else{document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')})}
+})();
+</script>
